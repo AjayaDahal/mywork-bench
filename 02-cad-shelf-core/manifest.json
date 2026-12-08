@@ -1,0 +1,110 @@
+{
+  "stage": "02-cad-shelf-core",
+  "parts": {
+    "shelf_end_leg.stl": {
+      "file": "stl/shelf_end_leg.stl",
+      "printed": true,
+      "bbox": [
+        0.0,
+        -105.0,
+        0.0,
+        122.0,
+        105.0,
+        24.0
+      ],
+      "volume_mm3": 360216.77,
+      "triangles": 1276,
+      "shells": 1
+    },
+    "shelf_mid_leg.stl": {
+      "file": "stl/shelf_mid_leg.stl",
+      "printed": true,
+      "bbox": [
+        0.0,
+        -105.0,
+        0.0,
+        122.0,
+        105.0,
+        24.0
+      ],
+      "volume_mm3": 354866.69,
+      "triangles": 1296,
+      "shells": 1
+    },
+    "shelf_tile_flat_200.stl": {
+      "file": "stl/shelf_tile_flat_200.stl",
+      "printed": true,
+      "bbox": [
+        -99.8,
+        -105.0,
+        0.0,
+        99.8,
+        105.0,
+        28.0
+      ],
+      "volume_mm3": 380093.47,
+      "triangles": 476,
+      "shells": 1
+    },
+    "shelf_tile_gridfinity_200.stl": {
+      "file": "stl/shelf_tile_gridfinity_200.stl",
+      "printed": true,
+      "bbox": [
+        -99.8,
+        -105.0,
+        0.0,
+        99.8,
+        105.0,
+        28.0
+      ],
+      "volume_mm3": 303184.93,
+      "triangles": 732,
+      "shells": 1
+    },
+    "rail_clamp_body.stl": {
+      "file": "stl/rail_clamp_body.stl",
+      "printed": true,
+      "bbox": [
+        -22.0,
+        -24.0,
+        0.0,
+        22.0,
+        29.0,
+        26.0
+      ],
+      "volume_mm3": 33758.93,
+      "triangles": 334,
+      "shells": 1
+    },
+    "rail_clamp_jaw.stl": {
+      "file": "stl/rail_clamp_jaw.stl",
+      "printed": true,
+      "bbox": [
+        -22.0,
+        -11.0,
+        0.0,
+        22.0,
+        27.0,
+        16.0
+      ],
+      "volume_mm3": 18305.53,
+      "triangles": 330,
+      "shells": 1
+    },
+    "hardware_dowel_1188mm.stl": {
+      "file": "stl/hardware_dowel_1188mm.stl",
+      "printed": false,
+      "bbox": [
+        -594.0,
+        -11.1125,
+        0.0,
+        594.0,
+        11.1125,
+        22.225
+      ],
+      "volume_mm3": 459567.07,
+      "triangles": 188,
+      "shells": 1
+    }
+  }
+}

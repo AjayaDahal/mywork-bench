@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MyWork-Bench 72×30 · Engineering Viewer</title>
+<link rel="stylesheet" href="kit/kit.css" />
+<link rel="stylesheet" href="style.css" />
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+</script>
+</head>
+<body>
+
+<header>
+  <div class="wordmark"><i></i>MYWORK<span>–</span><b>BENCH</b></div>
+  <div class="titlebar" id="hdr-summary"></div>
+  <div class="hdr-actions">
+    <button id="quick-labels" class="hdr-btn active" title="Toggle the part labels">Labels: ON</button>
+    <a id="dl-specs" href="../../01-sizing-math/bench_specs.json" download>Download specs</a>
+  </div>
+</header>
+
+<main>
+  <div id="stage" aria-label="MyWork-Bench 72x30 3D viewer">
+    <div id="scene"></div>
+    <canvas id="overlay"></canvas>
+    <div id="callout-layer"></div>
+    <div class="stage-title">
+      <small id="eyebrow"></small>
+      <h1 id="stage-title"></h1>
+    </div>
+    <div id="dimension"></div>
+    <div id="plan-hud" hidden></div>
+
+    <!-- Expandable Big Interactive Floorplan Grid Studio -->
+    <div id="blueprint-overlay" hidden>
+      <div class="bp-topbar">
+        <div class="bp-title">
+          <strong>72" × 30" Bench Floorplan Studio</strong>
+          <span id="bp-sync-badge" class="sync-pill">Checking sync...</span>
+        </div>
+        <div class="bp-filters" id="bp-layer-filters"></div>
+        <div class="bp-actions">
+          <button id="bp-mode-full" class="plan-pill active">Full Grid</button>
+          <button id="bp-mode-split" class="plan-pill">Split 3D + Grid</button>
+          <button id="bp-swap-btn" class="plan-pill">Swap Mode</button>
+          <button id="bp-undo-btn" class="plan-pill">Undo</button>
+          <button id="bp-close-btn" class="plan-pill btn-accent">✕ Back to 3D</button>
+        </div>
+      </div>
+      <div class="bp-body">
+        <div class="bp-palette">
+          <div class="bp-sec-head">Add-On &amp; Gear Library (Drag or Click)</div>
+          <input type="search" id="bp-cat-search" class="cat-search" placeholder="Search 35+ parts..." />
+          <div class="cat-pills" id="bp-cat-pills"></div>
+          <div class="bp-pal-list" id="bp-pal-all"></div>
+        </div>
+        <div class="bp-canvas-wrap">
+          <div class="bp-ruler-x" id="bp-ruler-x"></div>
+          <div class="bp-grid-row-wrap">
+            <div class="bp-ruler-y" id="bp-ruler-y"></div>
+            <div id="bp-grid" class="bp-grid"></div>
+          </div>
+          <div class="bp-footbar">
+            <span id="bp-hint">Click any cell to target · Drag palette items onto grid · Drop an item onto another item to SWAP places</span>
+            <span id="bp-cell-readout">Cell C4 · R5</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="inspect-hud" hidden></div>
+    <div id="tip" hidden></div>
+    <div id="stage-foot">
+      <span id="view-label">Front three-quarter</span>
+      <span></span>
+    </div>
+    <div id="media" hidden>
+      <button id="media-close" aria-label="Close media">✕</button>
+      <img id="studio-img" src="" alt="" />
+      <div id="caption"></div>
+    </div>
+  </div>
+
+  <aside>
+    <div class="aside-head">
+      <small>MYWORK-BENCH / 72×30 TWIN</small>
+      <h2>Engineering Inspector</h2>
+      <button id="collapse" aria-expanded="true">Hide</button>
+    </div>
+
+    <div id="controls">
+      <nav aria-label="Inspector tabs" id="tabs"></nav>
+
+      <section id="model">
+        <h3>Assembly</h3>
+        <div class="buttons" id="assemblies"></div>
+        <h3>Camera view</h3>
+        <div class="buttons" id="views"></div>
+        <h3>Color mode</h3>
+        <div class="buttons" id="colors"></div>
+        <h3>Look inside &amp; overlays</h3>
+        <label class="range">Explode <output id="amount">0%</output><input type="range" id="explode" min="0" max="100" value="0" /></label>
+        <label class="range">Section cut <select id="section-sel"><option value="none">No cut</option><option value="y545">Shelf centreline (y = 545)</option><option value="x0">Desk centre (x = 0)</option><option value="z108">Dowel height (z = 108)</option></select></label>
+        <div class="switches">
+          <label><input type="checkbox" id="labels" checked /> Part labels</label>
+          <label><input type="checkbox" id="xray" /> X-ray</label>
+          <label><input type="checkbox" id="spin" /> Turntable</label>
+          <label><input type="checkbox" id="show-all-btn" checked /> All parts visible</label>
+          <label><input type="checkbox" id="show-grid-3d" checked /> 3D Bench Grid (18×7)</label>
+          <label><input type="checkbox" id="show-gear-3d" checked /> Lab Gear &amp; Monitors</label>
+        </div>
+        <button class="reset" id="reset">Reset view</button>
+      </section>
+
+      <section id="parts" hidden>
+        <h3>Parts (<span id="part-count">0</span>)</h3>
+        <input type="search" id="filter" placeholder="Filter by leg, tile, dock, cradle, PETG..." />
+        <div class="filter-pills" id="part-filters"></div>
+        <div id="part-list" class="scroll-list tall"></div>
+        <div id="detail" class="card">Click any part in the 3-D model or in the list to inspect it.</div>
+      </section>
+
+      <section id="planner" hidden>
+        <div class="plan-toolbar">
+          <button id="p-open-biggrid" class="plan-pill btn-accent" title="Open big spacious drag-and-drop floorplan studio">⊞ Big Grid Studio</button>
+          <button id="p-open-split" class="plan-pill" title="Show 3D view above and interactive grid below">Split 3D + Grid</button>
+          <span class="plan-cell-badge" id="p-target-badge">Cell C4 · R5</span>
+        </div>
+
+        <div class="plan-toolbar">
+          <button id="p-mode-drag" class="plan-pill active" title="Drag placed items directly in 3D or on the 2D grid">3D Drag: ON</button>
+          <button id="p-mode-swap" class="plan-pill" title="Click two items to swap their grid positions">Swap Mode</button>
+          <span id="p-sync-badge" class="sync-pill">Local Draft</span>
+        </div>
+
+        <div class="plan-sync-bar">
+          <button id="p-save-repo" class="btn-accent" title="Save layout & AGENT_NOTES.md to repo">Save Twin</button>
+          <button id="p-undo" title="Undo last layout change">Undo</button>
+          <button id="p-export" title="Download bench_layout.json">Export</button>
+          <label class="file-btn" title="Import bench_layout.json">Import<input type="file" id="p-import" accept=".json" hidden /></label>
+          <button id="p-reset" title="Reset to default layout">Reset</button>
+        </div>
+
+        <div class="plan-block">
+          <div class="plan-block-head">
+            <span>18×7 Bench Grid (Drag / Drop to Swap)</span>
+            <small id="p-collision-badge" class="ok">Clear</small>
+          </div>
+          <div class="layer-filter-row" id="p-layer-filters"></div>
+          <div id="p-grid" class="bench-grid"></div>
+        </div>
+
+        <div class="plan-block">
+          <div class="plan-block-head">
+            <span>Workspace Hero &amp; Gear Library</span>
+            <small id="p-lib-count" class="muted">35</small>
+          </div>
+          <input type="search" id="p-cat-search" class="cat-search" placeholder="Search MagSafe, Stream Deck, mug, dock, monitor..." />
+          <div class="cat-pills" id="p-cat-pills"></div>
+          <div class="add-palette-scroll" id="p-add-all"></div>
+        </div>
+
+        <div class="plan-block" id="p-item-editor">
+          <div class="plan-block-head"><span>Selected Item Inspector</span></div>
+          <div id="p-editor-empty" class="muted" style="font-size:11.5px;">Click any item on the grid or 3D bench to move, swap, rotate, resize, or mark print status.</div>
+          <div id="p-editor-body" hidden>
+            <div class="ed-row">
+              <input type="text" id="ed-name" aria-label="Item name" />
+              <select id="ed-status" aria-label="Print status">
+                <option value="planned">Planned</option>
+                <option value="ready">Ready to Print</option>
+                <option value="printed">Printed</option>
+                <option value="installed">Installed</option>
+                <option value="hardware">Hardware</option>
+              </select>
+            </div>
+            <div class="ed-row">
+              <label>Layer
+                <select id="ed-layer">
+                  <option value="desk">On Desk (Z=0)</option>
+                  <option value="under_shelf">Under Shelf</option>
+                  <option value="on_shelf">On Shelf (Z=128)</option>
+                  <option value="front_rail">Front Rail (Y=465)</option>
+                  <option value="rear_rail">Rear Rail (Y=625)</option>
+                  <option value="vesa">VESA Elevated</option>
+                </select>
+              </label>
+              <label>Angle °
+                <input type="number" id="ed-rot" step="5" min="-180" max="180" />
+              </label>
+              <label>Z +mm
+                <input type="number" id="ed-zoff" step="5" min="0" max="400" />
+              </label>
+            </div>
+            <div class="ed-row dims">
+              <label>W mm<input type="number" id="ed-w" step="5" min="20" max="1200" /></label>
+              <label>D mm<input type="number" id="ed-d" step="5" min="20" max="600" /></label>
+              <label>H mm<input type="number" id="ed-h" step="5" min="10" max="600" /></label>
+              <label>Cols<input type="number" id="ed-sc" min="1" max="10" /></label>
+              <label>Rows<input type="number" id="ed-sr" min="1" max="5" /></label>
+            </div>
+            <div class="ed-nudge">
+              <button data-nudge="-1,0" title="Move Left">◀</button>
+              <button data-nudge="0,1" title="Move Back">▲</button>
+              <button data-nudge="0,-1" title="Move Front">▼</button>
+              <button data-nudge="1,0" title="Move Right">▶</button>
+              <button id="ed-rot90" title="Rotate +90 deg">↻ 90°</button>
+              <select id="ed-swap-target" aria-label="Swap with item"></select>
+              <button id="ed-swap-btn">Swap</button>
+            </div>
+            <input type="text" id="ed-note" placeholder="Item note (e.g. caliper check, cable route)..." />
+            <div class="ed-actions">
+              <a id="ed-dl-stl" class="ed-dl-btn" href="#" download hidden>⬇ .STL</a>
+              <button id="ed-discuss">💬 Discuss</button>
+              <button id="ed-dup">Duplicate</button>
+              <button id="ed-del" class="danger">Remove</button>
+            </div>
+          </div>
+        </div>
+
+        <details class="plan-details">
+          <summary>Request Custom 3D-Printed Part</summary>
+          <div class="custom-req-form">
+            <input type="text" id="cr-name" placeholder="Part name (e.g. Oscilloscope Rail Shelf)..." />
+            <div class="ed-row dims" style="grid-template-columns:1fr 1fr 1fr 1.6fr;">
+              <label>W mm<input type="number" id="cr-w" value="140" min="20" max="400" /></label>
+              <label>D mm<input type="number" id="cr-d" value="110" min="20" max="400" /></label>
+              <label>H mm<input type="number" id="cr-h" value="65" min="10" max="300" /></label>
+              <label>Mount
+                <select id="cr-mount">
+                  <option value="front_rail">Front Rail Clamp</option>
+                  <option value="rear_rail">Rear Rail Clamp</option>
+                  <option value="under_shelf">Under-Shelf Hang</option>
+                  <option value="on_shelf">On Shelf Gridfinity</option>
+                  <option value="desk">Desk Sled</option>
+                </select>
+              </label>
+            </div>
+            <textarea id="cr-notes" rows="2" placeholder="Describe what it needs to hold, clearances, ports..."></textarea>
+            <button id="cr-add" class="btn-accent" style="width:100%;margin-top:4px;padding:5px;border-radius:4px;border:0;cursor:pointer;">+ Place Custom STL Request at Selected Cell</button>
+          </div>
+        </details>
+
+        <details open class="plan-details">
+          <summary>Modular Shelf Bays &amp; Dowels</summary>
+          <div class="buttons" id="p-shelf-configs"></div>
+          <div id="p-bay-tiles" class="bay-tiles"></div>
+          <div id="p-dowel-summary" class="muted" style="font-size:11px;margin-top:4px;"></div>
+        </details>
+
+        <details class="plan-details">
+          <summary>Saved Layout Ideas (<span id="p-snap-count">0</span>)</summary>
+          <div class="note-form">
+            <input type="text" id="snap-name" placeholder="Layout name (e.g. Option B Split)..." />
+            <button id="snap-save">+ Save</button>
+          </div>
+          <div id="p-snaps-list"></div>
+        </details>
+
+        <details open class="plan-details">
+          <summary>Pinned Bench Notes (<span id="p-note-count">0</span>)</summary>
+          <div class="note-form">
+            <input type="text" id="n-title" placeholder="Note title at selected cell..." />
+            <select id="n-color">
+              <option value="info">Info</option>
+              <option value="measure">Measure</option>
+              <option value="todo">Todo</option>
+              <option value="cable">Cable</option>
+            </select>
+            <button id="n-add">+ Pin</button>
+          </div>
+          <textarea id="n-text" rows="2" placeholder="Details (e.g. verify 22mm laptop clearance)..."></textarea>
+          <div id="p-notes-list"></div>
+        </details>
+
+        <details class="plan-details">
+          <summary>Dynamic Pre-Print BOM &amp; Filament</summary>
+          <div id="p-bom"></div>
+        </details>
+      </section>
+
+      <section id="discuss" hidden>
+        <div class="discuss-head">
+          <div>
+            <h3>Talk to Antigravity (Local Sync)</h3>
+            <small class="muted">Writes live to <code>04-digital-twin/AGENT_NOTES.md</code></small>
+          </div>
+          <span id="d-sync-badge" class="sync-pill">Checking...</span>
+        </div>
+
+        <div class="plan-block">
+          <div class="plan-block-head"><span>Leave a Note / Design Request for AI</span></div>
+          <div class="ed-row" style="margin-bottom:5px;">
+            <select id="d-tag" aria-label="Message tag" style="max-width:140px;">
+              <option value="question">Question</option>
+              <option value="design_change">Design Change</option>
+              <option value="stl_request">New STL Request</option>
+              <option value="measurement">Measurement</option>
+              <option value="decision">Decision</option>
+            </select>
+            <label style="flex-direction:row;align-items:center;gap:5px;font-size:11px;">
+              <input type="checkbox" id="d-attach" checked style="width:auto;" />
+              <span id="d-attach-label">Attach Selected Cell</span>
+            </label>
+          </div>
+          <input type="text" id="d-title" placeholder="Short topic (e.g. Move left monitor + add 2nd dock)..." style="margin-bottom:5px;" />
+          <textarea id="d-text" rows="3" placeholder="Write what you want to discuss or change. I will read AGENT_NOTES.md when you return to chat..."></textarea>
+          <div class="discuss-btns">
+            <button id="d-send" class="btn-accent">Send &amp; Save to Repo</button>
+            <button id="d-copy-brief" title="Copy summary to paste in chat">Copy Chat Brief</button>
+          </div>
+        </div>
+
+        <div class="plan-block">
+          <div class="plan-block-head">
+            <span>Thread (<span id="d-msg-count">0</span>)</span>
+          </div>
+          <div id="d-thread" class="discuss-thread"></div>
+        </div>
+
+        <details open class="plan-details">
+          <summary>Custom STL Requests (<span id="d-req-count">0</span>)</summary>
+          <div id="d-reqs-list"></div>
+        </details>
+
+        <details class="plan-details">
+          <summary>Recent Digital Twin Changes (<span id="d-log-count">0</span>)</summary>
+          <div id="d-changelog"></div>
+        </details>
+      </section>
+
+      <section id="checks" hidden>
+        <h3>Headline numbers</h3>
+        <dl id="headline-dl"></dl>
+        <h3>Math tolerances &amp; design gate</h3>
+        <div id="gate-summary" class="badges"></div>
+        <div id="gate-list"></div>
+      </section>
+
+      <section id="checklist" hidden>
+        <h3>Build &amp; Print Checklist</h3>
+        <div class="checklist-header">
+          <span id="chk-count"></span>
+          <span id="chk-flagged-count"></span>
+          <div id="chk-progress-bar"></div>
+        </div>
+        <div class="checklist-actions">
+          <button id="chk-copy">Copy results</button>
+          <button id="chk-reset">Reset all</button>
+        </div>
+        <div id="chk-copy-box" hidden><textarea id="chk-copy-text" readonly></textarea></div>
+        <div id="checklist-list"></div>
+      </section>
+    </div>
+  </aside>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

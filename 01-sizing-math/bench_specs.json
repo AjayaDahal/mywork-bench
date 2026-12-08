@@ -1,0 +1,174 @@
+{
+  "project": "mywork-bench",
+  "desk": {
+    "width_in": 72.0,
+    "depth_in": 30.0,
+    "width_mm": 1828.8,
+    "depth_mm": 762.0,
+    "thickness_mm": 25.4,
+    "grid": {
+      "cols": 18,
+      "rows": 7,
+      "cell_mm": 100.0,
+      "x_min_mm": -900.0,
+      "x_max_mm": 900.0,
+      "y_min_mm": 31.0,
+      "y_max_mm": 731.0
+    }
+  },
+  "dowel": {
+    "nominal_in": "7/8",
+    "nominal_mm": 22.225,
+    "tolerance_min_mm": 22.0,
+    "tolerance_max_mm": 22.5,
+    "leg_bore_mm": 22.75,
+    "oversize_radial_clearance_mm": 0.125,
+    "nominal_diametral_clearance_mm": 0.525,
+    "pinch_slot_mm": 2.0,
+    "pinch_travel_mm": 1.2,
+    "m4_clear_mm": 4.3,
+    "m4_nut_af_mm": 7.2,
+    "saddle_bore_mm": 22.75,
+    "clamp_saddle_mm": 22.6,
+    "clamp_jaw_travel_mm": 3.5,
+    "m5_clear_mm": 5.4,
+    "m5_nut_af_mm": 8.3
+  },
+  "shelf": {
+    "y_rail_front_mm": 465.0,
+    "y_rail_rear_mm": 625.0,
+    "rail_cc_mm": 160.0,
+    "shelf_depth_mm": 210.0,
+    "shelf_y_min_mm": 440.0,
+    "shelf_y_max_mm": 650.0,
+    "front_work_depth_mm": 440.0,
+    "rear_clamp_zone_mm": 112.0,
+    "monitor_cclamp_depth_mm": 100.0,
+    "rear_clamp_clearance_mm": 12.0,
+    "z_rail_center_mm": 108.0,
+    "z_dowel_bottom_mm": 96.89,
+    "z_dowel_crown_mm": 119.11,
+    "z_leg_top_mm": 122.0,
+    "z_shelf_top_mm": 128.0,
+    "h_under_clear_mm": 92.0,
+    "bay_pitch_mm": 200.0,
+    "tile_x_mm": 199.6,
+    "inter_tile_gap_mm": 0.4,
+    "tile_saddle_len_mm": 148.0,
+    "leg_width_mm": 24.0,
+    "end_cap_t_mm": 6.0,
+    "blind_bore_depth_mm": 18.0,
+    "x_end_leg_mm": 588.0,
+    "x_mid_leg_mm": 200.0,
+    "dowel_cut_6bay_mm": 1188.0,
+    "stock_dowel_48in_mm": 1219.2,
+    "dowel_trim_48in_mm": 31.2,
+    "max_span_mm": 400.0
+  },
+  "structural": {
+    "i_single_mm4": 11976.69,
+    "i_dual_mm4": 23953.39,
+    "e_wood_mpa": 10500.0,
+    "sigma_allow_mpa": 60.0,
+    "load_design_kg": 10.0,
+    "delta_10kg_mm": 0.52,
+    "span_ratio_10kg": 769.1,
+    "sigma_10kg_mpa": 4.55,
+    "sf_10kg": 13.18,
+    "load_proof_kg": 15.0,
+    "delta_15kg_mm": 0.78,
+    "span_ratio_15kg": 512.8,
+    "sigma_15kg_mpa": 6.83,
+    "sf_15kg": 8.79
+  },
+  "addons_fit": {
+    "gridfinity_pitch_mm": 42.0,
+    "gridfinity_4x4_mm": 168.0,
+    "gridfinity_margin_x_mm": 15.8,
+    "gridfinity_margin_y_mm": 21.0,
+    "gridfinity_2x4_bin_mm": [
+      83.5,
+      167.5
+    ],
+    "laptop_slot_w_mm": 24.0,
+    "minipc_bay_dims_mm": [
+      132.0,
+      132.0,
+      54.0
+    ],
+    "minipc_cradle_bottom_z_mm": 40.0,
+    "under_drawer_drop_mm": 64.0,
+    "under_drawer_desk_clear_mm": 30.0,
+    "magsafe_puck_bore_mm": 56.4,
+    "watch_puck_bore_mm": 28.4,
+    "tablet_slot_mm": 14.5,
+    "streamdeck_cavity_mm": [
+      118.5,
+      84.5
+    ],
+    "keyboard_slot_mm": 28.0,
+    "mug_well_bore_mm": 88.0,
+    "coaster_well_bore_mm": 97.0,
+    "sticky_note_well_mm": [
+      78.5,
+      78.5
+    ],
+    "taskcard_slot_mm": [
+      129.0,
+      12.0
+    ],
+    "speaker_drawer_cavity_mm": [
+      130.0,
+      155.0,
+      44.0
+    ],
+    "printer_bed_limit_mm": [
+      215.0,
+      215.0,
+      210.0
+    ]
+  },
+  "configs": {
+    "6-bay": {
+      "label": "6-Bay Full Center (1200 mm)",
+      "bays": 6,
+      "span_mm": 1200.0,
+      "dowel_count": 2,
+      "dowel_cut_mm": 1188.0,
+      "end_legs": 2,
+      "mid_legs": 2,
+      "stock_needed": "2x 48\" (1219.2 mm) 7/8\" hardwood dowels"
+    },
+    "8-bay": {
+      "label": "8-Bay Wide Bench (1600 mm)",
+      "bays": 8,
+      "span_mm": 1600.0,
+      "dowel_count": 4,
+      "dowel_cut_mm": 794.0,
+      "end_legs": 2,
+      "mid_legs": 3,
+      "stock_needed": "2x 48\" + 1x 36\" (spliced inside center mid-leg at X=0)"
+    },
+    "split-wings": {
+      "label": "Split Wings (2x 3-Bay, 600 mm each)",
+      "bays": 6,
+      "span_mm": 600.0,
+      "dowel_count": 4,
+      "dowel_cut_mm": 588.0,
+      "end_legs": 4,
+      "mid_legs": 0,
+      "stock_needed": "2x 48\" (1219.2 mm) cut into 4x 588 mm segments"
+    }
+  },
+  "gates": {
+    "desk_dims_valid": true,
+    "dowel_oversize_clearance_ok": true,
+    "dowel_48in_single_cut_ok": true,
+    "rear_cclamp_clearance_ok": true,
+    "under_shelf_clearance_ok": true,
+    "deflection_10kg_ok": true,
+    "deflection_15kg_ok": true,
+    "safety_factor_15kg_ok": true,
+    "tile_bed_fit_ok": true
+  }
+}
